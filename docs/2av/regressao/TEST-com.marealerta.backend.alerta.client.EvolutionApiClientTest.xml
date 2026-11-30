@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.alerta.client.EvolutionApiClientTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:01:21.496Z" time="2.573">
+  <testcase name="Deve enviar mensagem de texto via POST para a Evolution API" classname="com.marealerta.backend.alerta.client.EvolutionApiClientTest" time="2.5" />
+  <testcase name="Deve lançar exceção quando o telefone for nulo ou inválido" classname="com.marealerta.backend.alerta.client.EvolutionApiClientTest" time="0.028" />
+  <testcase name="Deve formatar números brasileiros e de Belém para o padrão E.164" classname="com.marealerta.backend.alerta.client.EvolutionApiClientTest" time="0.005" />
+</testsuite>

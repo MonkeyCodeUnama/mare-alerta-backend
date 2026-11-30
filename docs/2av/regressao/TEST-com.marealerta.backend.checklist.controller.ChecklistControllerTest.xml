@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.checklist.controller.ChecklistControllerTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:01:29.174Z" time="0.564">
+  <testcase name="GET /checklists/resumo deve retornar métricas de progresso do checklist" classname="com.marealerta.backend.checklist.controller.ChecklistControllerTest" time="0.058" />
+  <testcase name="PUT /checklists/{id} deve atualizar item" classname="com.marealerta.backend.checklist.controller.ChecklistControllerTest" time="0.058" />
+  <testcase name="GET /checklists/{id} deve retornar item por ID" classname="com.marealerta.backend.checklist.controller.ChecklistControllerTest" time="0.066" />
+  <testcase name="POST /checklists deve criar item e retornar 201 Created" classname="com.marealerta.backend.checklist.controller.ChecklistControllerTest" time="0.053" />
+  <testcase name="PATCH /checklists/{id}/toggle deve alternar status do item" classname="com.marealerta.backend.checklist.controller.ChecklistControllerTest" time="0.024" />
+  <testcase name="GET /checklists deve listar itens do estabelecimento" classname="com.marealerta.backend.checklist.controller.ChecklistControllerTest" time="0.051" />
+  <testcase name="GET /checklists/resumo com usuario autenticado deve usar id do estabelecimento vinculado" classname="com.marealerta.backend.checklist.controller.ChecklistControllerTest" time="0.033" />
+  <testcase name="POST /checklists/gerar-padrao deve gerar lista padrao para o estabelecimento" classname="com.marealerta.backend.checklist.controller.ChecklistControllerTest" time="0.081" />
+  <testcase name="DELETE /checklists/{id} deve retornar 204 No Content" classname="com.marealerta.backend.checklist.controller.ChecklistControllerTest" time="0.073" />
+  <testcase name="PATCH /checklists/{id}/concluir deve marcar item como concluido" classname="com.marealerta.backend.checklist.controller.ChecklistControllerTest" time="0.036" />
+</testsuite>

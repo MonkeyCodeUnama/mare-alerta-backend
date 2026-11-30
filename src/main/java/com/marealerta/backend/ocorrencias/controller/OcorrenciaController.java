@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
@@ -39,10 +40,11 @@ public class OcorrenciaController {
 
     @Operation(summary = "Registrar ocorrência do usuário")
     @ApiResponse(responseCode = "201", description = "Ocorrência registrada")
+    @ApiResponse(responseCode = "400", description = "Dados da ocorrência inválidos")
     @PostMapping
     public ResponseEntity<OcorrenciaResponse> registrarOcorrencia(
             @AuthenticationPrincipal Usuario usuario,
-            @RequestBody OcorrenciaRequest ocorrenciaRequest) {
+            @Valid @RequestBody OcorrenciaRequest ocorrenciaRequest) {
         return ResponseEntity.status(HttpStatus.CREATED).body(ocorrenciaService.registrarO(usuario, ocorrenciaRequest));
     }
 

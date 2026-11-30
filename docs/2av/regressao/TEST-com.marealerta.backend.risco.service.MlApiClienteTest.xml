@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.risco.service.MlApiClienteTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:01:33.895Z" time="0.435">
+  <testcase name="deveLancarExcecaoQuandoFastApiRetornarErroHttp()" classname="com.marealerta.backend.risco.service.MlApiClienteTest" time="0.209" />
+  <testcase name="deveSolicitarPrevisaoComSucesso()" classname="com.marealerta.backend.risco.service.MlApiClienteTest" time="0.224" />
+</testsuite>

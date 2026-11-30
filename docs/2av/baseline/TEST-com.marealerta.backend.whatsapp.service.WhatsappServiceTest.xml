@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.whatsapp.service.WhatsappServiceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:02:07.873Z" time="0.097">
+  <testcase name="historico deve expor nome do estabelecimento e responsavel junto ao telefone mascarado" classname="com.marealerta.backend.whatsapp.service.WhatsappServiceTest" time="0.091" />
+  <testcase name="status nao deve expor ownerJid residual quando instancia foi removida ou desconectada" classname="com.marealerta.backend.whatsapp.service.WhatsappServiceTest" time="0.005" />
+</testsuite>

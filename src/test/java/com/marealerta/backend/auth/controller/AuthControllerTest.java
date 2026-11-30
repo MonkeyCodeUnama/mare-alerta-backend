@@ -1,5 +1,11 @@
 package com.marealerta.backend.auth.controller;
 
+import com.marealerta.backend.shared.web.ApiExceptionHandler;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
+import static org.mockito.Mockito.verifyNoInteractions;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marealerta.backend.auth.dto.LoginRequest;
 import com.marealerta.backend.auth.dto.RefreshTokenRequest;
@@ -48,25 +54,15 @@ class AuthControllerTest {
 
     @BeforeEach
     void setUp() {
-        mockMvc = MockMvcBuilders.standaloneSetup(authController).build();
+        mockMvc = MockMvcBuilders.standaloneSetup(authController)
+                .setControllerAdvice(new ApiExceptionHandler())
+                .build();
     }
 
-    @Test
+    @ParameterizedTest
+    @ValueSource(strings = {"Abc12345", "Abc123456"})
     @DisplayName("Deve registrar usuário via POST /auth/registro com status 201")
-    void deveRegistrarUsuario() throws Exception {
-        EstabelecimentoRequest estab = EstabelecimentoRequest.builder()
-                .nome("Padaria Silva")
-                .documento("12345678000100")
-                .tipoNegocio(TipoNegocio.MERCADO)
-                .bairro(Bairro.MARCO)
-                .build();
-
-        RegisterRequest request = RegisterRequest.builder()
-                .email("padaria@marealerta.com")
-                .senha("senhaForte123")
-                .estabelecimento(estab)
-                .build();
-
+    void deveRegistrarUsuario(String senha) throws Exception {
         TokenResponse tokenResponse = TokenResponse.builder()
                 .token("jwt-token")
                 .refreshToken("refresh-token")
@@ -79,11 +75,37 @@ class AuthControllerTest {
 
         mockMvc.perform(post("/auth/registro")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))
+                        .content(objectMapper.writeValueAsString(cadastro(senha))))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.token").value("jwt-token"))
                 .andExpect(jsonPath("$.refreshToken").value("refresh-token"))
+                .andExpect(jsonPath("$.senha").doesNotExist())
                 .andExpect(jsonPath("$.email").value("padaria@marealerta.com"));
+    }
+
+    @Test
+    void deveRejeitarSenhaComSeteCaracteres() throws Exception {
+        mockMvc.perform(post("/auth/registro")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(cadastro("Abc1234"))))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.path").value("/auth/registro"))
+                .andExpect(jsonPath("$.message").value("A senha deve ter no mínimo 8 caracteres"))
+                .andExpect(jsonPath("$.token").doesNotExist());
+        verifyNoInteractions(authService);
+    }
+
+    private RegisterRequest cadastro(String senha) {
+        return RegisterRequest.builder()
+                .email("padaria@marealerta.com")
+                .senha(senha)
+                .estabelecimento(EstabelecimentoRequest.builder()
+                        .nome("Padaria Silva")
+                        .documento("12345678000100")
+                        .tipoNegocio(TipoNegocio.MERCADO)
+                        .bairro(Bairro.MARCO)
+                        .build())
+                .build();
     }
 
     @Test

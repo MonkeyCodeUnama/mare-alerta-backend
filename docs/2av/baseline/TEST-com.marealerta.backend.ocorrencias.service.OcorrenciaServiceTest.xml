@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.ocorrencias.service.OcorrenciaServiceTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:02:05.394Z" time="0.898">
+  <testcase name="Deve rejeitar foto quando ocorrência pertencer a outro estabelecimento" classname="com.marealerta.backend.ocorrencias.service.OcorrenciaServiceTest" time="0.745" />
+  <testcase name="Deve rejeitar foto vazia com erro 400" classname="com.marealerta.backend.ocorrencias.service.OcorrenciaServiceTest" time="0.008" />
+  <testcase name="Deve buscar ocorrência por protocolo com sucesso" classname="com.marealerta.backend.ocorrencias.service.OcorrenciaServiceTest" time="0.013" />
+  <testcase name="Deve listar ocorrências do usuário ordenadas por data e hora" classname="com.marealerta.backend.ocorrencias.service.OcorrenciaServiceTest" time="0.01" />
+  <testcase name="Deve lançar EntityNotFoundException quando estabelecimento não existir" classname="com.marealerta.backend.ocorrencias.service.OcorrenciaServiceTest" time="0.009" />
+  <testcase name="Deve lançar ResponseStatusException (UNAUTHORIZED) quando usuário for nulo" classname="com.marealerta.backend.ocorrencias.service.OcorrenciaServiceTest" time="0.008" />
+  <testcase name="Deve listar ocorrências do usuário filtradas por status" classname="com.marealerta.backend.ocorrencias.service.OcorrenciaServiceTest" time="0.01" />
+  <testcase name="Deve lançar ResponseStatusException (BAD_REQUEST) quando usuário não possuir estabelecimento vinculado" classname="com.marealerta.backend.ocorrencias.service.OcorrenciaServiceTest" time="0.008" />
+  <testcase name="Deve adicionar foto na ocorrência com sucesso" classname="com.marealerta.backend.ocorrencias.service.OcorrenciaServiceTest" time="0.041" />
+  <testcase name="Deve buscar ocorrência por ID com sucesso" classname="com.marealerta.backend.ocorrencias.service.OcorrenciaServiceTest" time="0.009" />
+  <testcase name="Deve rejeitar busca por ID se pertencer a outro estabelecimento" classname="com.marealerta.backend.ocorrencias.service.OcorrenciaServiceTest" time="0.01" />
+  <testcase name="Deve registrar ocorrência com protocolo no padrão OC-{estabId}-{quant} e salvar com sucesso" classname="com.marealerta.backend.ocorrencias.service.OcorrenciaServiceTest" time="0.016" />
+</testsuite>

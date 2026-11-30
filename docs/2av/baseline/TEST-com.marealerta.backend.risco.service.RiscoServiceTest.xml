@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.risco.service.RiscoServiceTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:02:07.156Z" time="0.281">
+  <testcase name="Deve calcular risco BAIXO quando maré e chuva estiverem em níveis seguros" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.222" />
+  <testcase name="Deve calibrar probabilidade de chuva com ensemble de previsão da Open-Meteo" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.003" />
+  <testcase name="Deve acionar fallback com status DEGRADADO quando servico de ML falhar ou retornar erro" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.009" />
+  <testcase name="Deve enviar request de predicao com dados reais extraidos da Open-Meteo GFS" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.004" />
+  <testcase name="Deve diferenciar risco de inundação por bairro conforme cota topográfica" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.004" />
+  <testcase name="Deve calcular risco MEDIO quando probabilidade de chuva for intermediária (&gt;= 40%)" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.003" />
+  <testcase name="Deve preencher veredito seguro e sem chuva quando cenario estiver tranquilo" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.002" />
+  <testcase name="Deve calcular NivelRisco.CRITICO, pico real de 12h e veredito direto ao comerciante" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.006" />
+  <testcase name="Deve calcular risco ALTO quando probabilidade de chuva &gt;= 85% mesmo com maré baixa" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.007" />
+  <testcase name="Deve listar todos os 30 bairros no catalogo topografico" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.008" />
+  <testcase name="Deve calcular risco ALTO quando maré &gt;= 3.0m e probabilidade de chuva &gt;= 50%" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.006" />
+</testsuite>

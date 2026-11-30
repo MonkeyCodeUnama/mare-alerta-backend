@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.auth.controller.AuthControllerTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:01:26.672Z" time="1.287">
+  <testcase name="deveRejeitarSenhaComSeteCaracteres()" classname="com.marealerta.backend.auth.controller.AuthControllerTest" time="0.235" />
+  <testcase name="Deve retornar dados do estabelecimento via GET /auth/me quando autenticado" classname="com.marealerta.backend.auth.controller.AuthControllerTest" time="0.026" />
+  <testcase name="Deve renovar token via POST /auth/refresh com status 200" classname="com.marealerta.backend.auth.controller.AuthControllerTest" time="0.026" />
+  <testcase name="[1] senha = &quot;Abc12345&quot;" classname="com.marealerta.backend.auth.controller.AuthControllerTest" time="0.131" />
+  <testcase name="[2] senha = &quot;Abc123456&quot;" classname="com.marealerta.backend.auth.controller.AuthControllerTest" time="0.095" />
+  <testcase name="Deve retornar 401 Unauthorized via GET /auth/me quando principal for nulo" classname="com.marealerta.backend.auth.controller.AuthControllerTest" time="0.09" />
+  <testcase name="Deve realizar login via POST /auth/login com status 200" classname="com.marealerta.backend.auth.controller.AuthControllerTest" time="0.083" />
+</testsuite>

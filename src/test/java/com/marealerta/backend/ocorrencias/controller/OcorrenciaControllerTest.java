@@ -1,5 +1,11 @@
 package com.marealerta.backend.ocorrencias.controller;
 
+import com.marealerta.backend.shared.web.ApiExceptionHandler;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+import static org.mockito.Mockito.verifyNoInteractions;
+
 import com.marealerta.backend.ocorrencias.dto.OcorrenciaFotoResponse;
 import com.marealerta.backend.ocorrencias.dto.OcorrenciaRequest;
 import com.marealerta.backend.ocorrencias.dto.OcorrenciaResponse;
@@ -45,7 +51,27 @@ class OcorrenciaControllerTest {
 
     @BeforeEach
     void setUp() {
-        mockMvc = MockMvcBuilders.standaloneSetup(ocorrenciaController).build();
+        mockMvc = MockMvcBuilders.standaloneSetup(ocorrenciaController)
+                .setControllerAdvice(new ApiExceptionHandler())
+                .build();
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "horaInicio, 14:30:00, A data da ocorrência é obrigatória",
+            "dataOcorrencia, 2026-10-12, A hora de início é obrigatória"
+    })
+    void deveRejeitarOcorrenciaSemCampoObrigatorio(String campo, String valor, String mensagem) throws Exception {
+        mockMvc.perform(post("/ocorrencias")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"titulo":"Alagamento Doca","%s":"%s"}
+                                """.formatted(campo, valor)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.path").value("/ocorrencias"))
+                .andExpect(jsonPath("$.message").value(mensagem));
+
+        verifyNoInteractions(ocorrenciaService);
     }
 
     @Test

@@ -29,7 +29,7 @@ class RateLimitFilterTest {
 
     @BeforeEach
     void setUp() {
-        rateLimitFilter = new RateLimitFilter(2, 2, 60);
+        rateLimitFilter = new RateLimitFilter(3, 3, 60);
     }
 
     @Test
@@ -50,12 +50,13 @@ class RateLimitFilterTest {
     void deveBloquearAoExcederLimite() throws ServletException, IOException {
         String clientIp = "192.168.1.200";
 
-        for (int i = 0; i < 2; i++) {
+        for (int i = 0; i < 3; i++) {
             MockHttpServletRequest req = new MockHttpServletRequest("GET", "/alertas");
             req.setRemoteAddr(clientIp);
             MockHttpServletResponse resp = new MockHttpServletResponse();
             rateLimitFilter.doFilterInternal(req, resp, filterChain);
             assertThat(resp.getStatus()).isEqualTo(200);
+            verify(filterChain).doFilter(req, resp);
         }
 
         MockHttpServletRequest blockedReq = new MockHttpServletRequest("GET", "/alertas");
@@ -68,7 +69,7 @@ class RateLimitFilterTest {
         assertThat(blockedResp.getHeader("Retry-After")).isEqualTo("60");
         assertThat(blockedResp.getContentAsString()).contains("Limite de requisições excedido");
         verify(filterChain, never()).doFilter(blockedReq, blockedResp);
-        verify(filterChain, times(2)).doFilter(any(), any());
+        verify(filterChain, times(3)).doFilter(any(), any());
     }
 
     @Test

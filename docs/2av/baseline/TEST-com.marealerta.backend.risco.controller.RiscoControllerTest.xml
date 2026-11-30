@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.risco.controller.RiscoControllerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:02:06.511Z" time="0.12">
+  <testcase name="GET /risco/atual deve retornar 200 OK com nivel de risco e probabilidade" classname="com.marealerta.backend.risco.controller.RiscoControllerTest" time="0.033" />
+  <testcase name="GET /risco/atual sem parametro localidade mas com usuario autenticado deve usar bairro do estabelecimento" classname="com.marealerta.backend.risco.controller.RiscoControllerTest" time="0.021" />
+  <testcase name="GET /risco/atual para localidade especifica com risco ALTO" classname="com.marealerta.backend.risco.controller.RiscoControllerTest" time="0.019" />
+  <testcase name="GET /risco/atual sem parametro localidade e sem usuario deve usar BELEM_CENTRO" classname="com.marealerta.backend.risco.controller.RiscoControllerTest" time="0.02" />
+  <testcase name="GET /risco/bairros deve retornar catalogo completo de bairros com coordenadas e cotas" classname="com.marealerta.backend.risco.controller.RiscoControllerTest" time="0.018" />
+</testsuite>

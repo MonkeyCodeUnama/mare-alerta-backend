@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.auth.service.AuthServiceTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:01:27.974Z" time="0.61">
+  <testcase name="Deve registrar novo usuário e estabelecimento com sucesso" classname="com.marealerta.backend.auth.service.AuthServiceTest" time="0.541" />
+  <testcase name="Deve lançar exceção ao tentar registrar e-mail já cadastrado" classname="com.marealerta.backend.auth.service.AuthServiceTest" time="0.005" />
+  <testcase name="Deve lançar InvalidCredentialsException quando autenticação falhar" classname="com.marealerta.backend.auth.service.AuthServiceTest" time="0.01" />
+  <testcase name="Deve autenticar com credenciais válidas e retornar tokens" classname="com.marealerta.backend.auth.service.AuthServiceTest" time="0.015" />
+  <testcase name="Deve renovar token através de refresh token válido" classname="com.marealerta.backend.auth.service.AuthServiceTest" time="0.023" />
+  <testcase name="Deve recusar renovação com refresh token inválido" classname="com.marealerta.backend.auth.service.AuthServiceTest" time="0.009" />
+</testsuite>

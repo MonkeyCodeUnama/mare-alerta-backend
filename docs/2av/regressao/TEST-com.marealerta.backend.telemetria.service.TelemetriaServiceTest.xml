@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.telemetria.service.TelemetriaServiceTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:01:35.259Z" time="0.547">
+  <testcase name="Deve resincronizar automaticamente quando leitura do dashboard tiver mais de 30 minutos" classname="com.marealerta.backend.telemetria.service.TelemetriaServiceTest" time="0.145" />
+  <testcase name="Deve sincronizar dados meteorológicos e marinhos da API Open-Meteo com probabilidade horária" classname="com.marealerta.backend.telemetria.service.TelemetriaServiceTest" time="0.005" />
+  <testcase name="[1] nivelPrevisto = &quot;2.10&quot;, tendencia = &quot;SUBINDO&quot;" classname="com.marealerta.backend.telemetria.service.TelemetriaServiceTest" time="0.222" />
+  <testcase name="[2] nivelPrevisto = &quot;1.90&quot;, tendencia = &quot;DESCENDO&quot;" classname="com.marealerta.backend.telemetria.service.TelemetriaServiceTest" time="0.005" />
+  <testcase name="[3] nivelPrevisto = &quot;2.00&quot;, tendencia = &quot;ESTAVEL&quot;" classname="com.marealerta.backend.telemetria.service.TelemetriaServiceTest" time="0.004" />
+  <testcase name="Deve obter histórico recente de leituras" classname="com.marealerta.backend.telemetria.service.TelemetriaServiceTest" time="0.002" />
+  <testcase name="Deve gerar pontos de gráfico ordenados por dataHora" classname="com.marealerta.backend.telemetria.service.TelemetriaServiceTest" time="0.009" />
+  <testcase name="Deve salvar leitura manual com sucesso" classname="com.marealerta.backend.telemetria.service.TelemetriaServiceTest" time="0.023" />
+  <testcase name="Deve retornar dados consolidados do dashboard com tendencia, preamar e campos formatados" classname="com.marealerta.backend.telemetria.service.TelemetriaServiceTest" time="0.016" />
+  <testcase name="Deve lançar RuntimeException quando OpenMeteo retornar resposta nula" classname="com.marealerta.backend.telemetria.service.TelemetriaServiceTest" time="0.105" />
+</testsuite>

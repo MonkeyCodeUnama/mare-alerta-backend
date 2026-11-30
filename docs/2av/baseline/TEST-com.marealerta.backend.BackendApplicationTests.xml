@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.BackendApplicationTests" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:01:23.600Z" time="35.548">
+  <testcase name="rejeitaCadastroComSenhaCurta()" classname="com.marealerta.backend.BackendApplicationTests" time="2.005" />
+  <testcase name="aceitaTokenEmRotaProtegida()" classname="com.marealerta.backend.BackendApplicationTests" time="1.153" />
+  <testcase name="rejeitaEmailJaCadastrado()" classname="com.marealerta.backend.BackendApplicationTests" time="0.148" />
+  <testcase name="carrega o contexto com migrations Flyway" classname="com.marealerta.backend.BackendApplicationTests" time="0.004" />
+  <testcase name="rejeitaCredenciaisInvalidas()" classname="com.marealerta.backend.BackendApplicationTests" time="0.5" />
+  <testcase name="permiteRotasSemToken()" classname="com.marealerta.backend.BackendApplicationTests" time="0.047" />
+  <testcase name="registraUsuarioERetornaToken()" classname="com.marealerta.backend.BackendApplicationTests" time="0.493" />
+  <testcase name="executa onboarding em 2 etapas com campos e aliases do frontend (/cadastro -&gt; /estabelecimento)" classname="com.marealerta.backend.BackendApplicationTests" time="0.457" />
+  <testcase name="autenticaComCredenciaisValidas()" classname="com.marealerta.backend.BackendApplicationTests" time="0.587" />
+</testsuite>

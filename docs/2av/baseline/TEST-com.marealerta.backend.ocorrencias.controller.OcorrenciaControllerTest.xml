@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:02:05.111Z" time="0.279">
+  <testcase name="GET /ocorrencias/{id} deve retornar 200 OK com dados da ocorrência" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.084" />
+  <testcase name="GET /ocorrencias deve retornar 200 OK com lista de ocorrências" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.017" />
+  <testcase name="POST /ocorrencias/{id}/fotos deve retornar 201 Created ao anexar foto" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.06" />
+  <testcase name="GET /ocorrencias/{ocorrenciaId}/fotos/{fotoId} deve retornar 200 OK com bytes da foto" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.055" />
+  <testcase name="GET /ocorrencias/protocolo/{protocolo} deve retornar 200 OK com dados da ocorrência" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.027" />
+  <testcase name="POST /ocorrencias deve retornar 201 Created com dados da ocorrência salva" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.034" />
+</testsuite>

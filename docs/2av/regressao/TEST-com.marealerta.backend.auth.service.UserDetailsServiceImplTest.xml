@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.auth.service.UserDetailsServiceImplTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:01:29.167Z" time="0.006">
+  <testcase name="deveCarregarUsuarioPorEmailComSucesso()" classname="com.marealerta.backend.auth.service.UserDetailsServiceImplTest" time="0.002" />
+  <testcase name="deveLancarExcecaoQuandoUsuarioNaoEncontrado()" classname="com.marealerta.backend.auth.service.UserDetailsServiceImplTest" time="0.003" />
+</testsuite>

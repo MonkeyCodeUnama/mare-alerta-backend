@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.alerta.service.AlertaServiceTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:02:01.407Z" time="0.944">
+  <testcase name="Deve lançar exceção quando o alerta não for encontrado" classname="com.marealerta.backend.alerta.service.AlertaServiceTest" time="0.814" />
+  <testcase name="Deve criar alerta sem disparar WhatsApp quando o estabelecimento não possuir telefone" classname="com.marealerta.backend.alerta.service.AlertaServiceTest" time="0.019" />
+  <testcase name="Deve listar envios de WhatsApp vinculados a um alerta" classname="com.marealerta.backend.alerta.service.AlertaServiceTest" time="0.028" />
+  <testcase name="Deve criar alerta e disparar WhatsApp quando o estabelecimento possuir telefone" classname="com.marealerta.backend.alerta.service.AlertaServiceTest" time="0.018" />
+  <testcase name="Deve disparar alertas para todos os estabelecimentos ativos do bairro" classname="com.marealerta.backend.alerta.service.AlertaServiceTest" time="0.007" />
+  <testcase name="Deve buscar alerta por ID com sucesso" classname="com.marealerta.backend.alerta.service.AlertaServiceTest" time="0.004" />
+  <testcase name="Deve listar todos os alertas ordenados por data de envio decrescente" classname="com.marealerta.backend.alerta.service.AlertaServiceTest" time="0.008" />
+  <testcase name="Deve registrar status FALHA no rastreio quando a Evolution API falhar" classname="com.marealerta.backend.alerta.service.AlertaServiceTest" time="0.024" />
+</testsuite>

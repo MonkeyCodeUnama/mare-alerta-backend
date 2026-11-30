@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.checklist.service.ChecklistServiceTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:01:29.740Z" time="0.535">
+  <testcase name="Deve alternar status de pendente para concluido" classname="com.marealerta.backend.checklist.service.ChecklistServiceTest" time="0.247" />
+  <testcase name="deveRetornarResumoZeradoParaEstabelecimentoSemItens()" classname="com.marealerta.backend.checklist.service.ChecklistServiceTest" time="0.063" />
+  <testcase name="Deve marcar item como concluido" classname="com.marealerta.backend.checklist.service.ChecklistServiceTest" time="0.004" />
+  <testcase name="Deve criar item de checklist com sucesso" classname="com.marealerta.backend.checklist.service.ChecklistServiceTest" time="0.041" />
+  <testcase name="Deve deletar item de checklist com sucesso" classname="com.marealerta.backend.checklist.service.ChecklistServiceTest" time="0.023" />
+  <testcase name="Deve buscar item de checklist por ID" classname="com.marealerta.backend.checklist.service.ChecklistServiceTest" time="0.029" />
+  <testcase name="Deve atualizar item de checklist com sucesso" classname="com.marealerta.backend.checklist.service.ChecklistServiceTest" time="0.005" />
+  <testcase name="Deve listar itens de checklist por estabelecimento e status" classname="com.marealerta.backend.checklist.service.ChecklistServiceTest" time="0.005" />
+  <testcase name="Deve obter resumo estatístico de progresso do checklist" classname="com.marealerta.backend.checklist.service.ChecklistServiceTest" time="0.031" />
+  <testcase name="Deve gerar itens padrao para estabelecimento de mercado" classname="com.marealerta.backend.checklist.service.ChecklistServiceTest" time="0.014" />
+  <testcase name="Deve indicar prontoParaInundacao verdadeiro quando 100% dos itens estiverem concluidos" classname="com.marealerta.backend.checklist.service.ChecklistServiceTest" time="0.004" />
+  <testcase name="Deve lançar exceção ao buscar ID inexistente" classname="com.marealerta.backend.checklist.service.ChecklistServiceTest" time="0.01" />
+  <testcase name="Deve retornar resumo zerado quando estabelecimentoId for nulo" classname="com.marealerta.backend.checklist.service.ChecklistServiceTest" time="0.017" />
+  <testcase name="Deve alternar status de concluido de volta para pendente" classname="com.marealerta.backend.checklist.service.ChecklistServiceTest" time="0.004" />
+</testsuite>

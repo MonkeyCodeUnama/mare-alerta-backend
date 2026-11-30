@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.telemetria.service.OpenMeteoClientTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:02:07.632Z" time="0.034">
+  <testcase name="deveLancarExcecaoQuandoGfsRetornarVazio()" classname="com.marealerta.backend.telemetria.service.OpenMeteoClientTest" time="0.007" />
+  <testcase name="deveReutilizarCacheCaffeineParaMesmaArea()" classname="com.marealerta.backend.telemetria.service.OpenMeteoClientTest" time="0.005" />
+  <testcase name="deveBuscarDadosAtuaisEPrevisaoComSucesso()" classname="com.marealerta.backend.telemetria.service.OpenMeteoClientTest" time="0.004" />
+  <testcase name="deveBuscarDadosMarinhosComSucesso()" classname="com.marealerta.backend.telemetria.service.OpenMeteoClientTest" time="0.006" />
+  <testcase name="deveRetornarNuloQuandoRestTemplateRetornarNulo()" classname="com.marealerta.backend.telemetria.service.OpenMeteoClientTest" time="0.003" />
+  <testcase name="deveBuscarFeaturesGfsAtuaisComSucesso()" classname="com.marealerta.backend.telemetria.service.OpenMeteoClientTest" time="0.004" />
+</testsuite>

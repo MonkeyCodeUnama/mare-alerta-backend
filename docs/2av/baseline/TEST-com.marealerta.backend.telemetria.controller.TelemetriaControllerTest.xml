@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.telemetria.controller.TelemetriaControllerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:02:07.511Z" time="0.119">
+  <testcase name="GET /telemetria/grafico deve retornar 200 OK com pontos da série temporal" classname="com.marealerta.backend.telemetria.controller.TelemetriaControllerTest" time="0.022" />
+  <testcase name="GET /telemetria/dashboard deve retornar 200 OK com métricas do dashboard" classname="com.marealerta.backend.telemetria.controller.TelemetriaControllerTest" time="0.032" />
+  <testcase name="GET /telemetria/historico deve retornar 200 OK filtrado por estação" classname="com.marealerta.backend.telemetria.controller.TelemetriaControllerTest" time="0.018" />
+  <testcase name="POST /telemetria/sincronizar deve retornar 200 OK com dados sincronizados" classname="com.marealerta.backend.telemetria.controller.TelemetriaControllerTest" time="0.022" />
+  <testcase name="GET /telemetria/historico sem parâmetro deve retornar 200 OK com estação padrão" classname="com.marealerta.backend.telemetria.controller.TelemetriaControllerTest" time="0.022" />
+</testsuite>

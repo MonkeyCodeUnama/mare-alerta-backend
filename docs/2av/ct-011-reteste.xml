@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-28T21:59:48.182Z" time="6.382">
+  <testcase name="[1] campo = &quot;horaInicio&quot;, valor = &quot;14:30:00&quot;, mensagem = &quot;A data da ocorrência é obrigatória&quot;" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="6.161" />
+  <testcase name="[2] campo = &quot;dataOcorrencia&quot;, valor = &quot;2026-10-12&quot;, mensagem = &quot;A hora de início é obrigatória&quot;" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.053" />
+</testsuite>

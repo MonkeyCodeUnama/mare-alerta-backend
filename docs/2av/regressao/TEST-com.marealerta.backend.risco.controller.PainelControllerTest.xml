@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.risco.controller.PainelControllerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:01:32.845Z" time="0.586">
+  <testcase name="GET /painel/resumo anonimo deve retornar 401 sem expor dados globais" classname="com.marealerta.backend.risco.controller.PainelControllerTest" time="0.445" />
+  <testcase name="GET /painel/resumo autenticado deve consolidar comercio, risco, telemetria, checklist e ultimo alerta" classname="com.marealerta.backend.risco.controller.PainelControllerTest" time="0.139" />
+</testsuite>

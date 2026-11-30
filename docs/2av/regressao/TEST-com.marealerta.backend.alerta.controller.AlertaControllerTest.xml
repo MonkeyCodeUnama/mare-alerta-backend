@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.alerta.controller.AlertaControllerTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:01:24.076Z" time="1.207">
+  <testcase name="GET /alertas deve restringir lojista aos alertas do proprio estabelecimento" classname="com.marealerta.backend.alerta.controller.AlertaControllerTest" time="0.537" />
+  <testcase name="GET /alertas/{id} deve retornar detalhe do alerta" classname="com.marealerta.backend.alerta.controller.AlertaControllerTest" time="0.228" />
+  <testcase name="GET /alertas deve retornar lista de alertas" classname="com.marealerta.backend.alerta.controller.AlertaControllerTest" time="0.073" />
+  <testcase name="GET /alertas/{id}/envios-whatsapp deve listar despachos do alerta" classname="com.marealerta.backend.alerta.controller.AlertaControllerTest" time="0.109" />
+  <testcase name="GET /alertas/{id} deve negar acesso de lojista a alerta de outro estabelecimento" classname="com.marealerta.backend.alerta.controller.AlertaControllerTest" time="0.022" />
+  <testcase name="POST /alertas deve criar alerta e retornar 201 Created" classname="com.marealerta.backend.alerta.controller.AlertaControllerTest" time="0.113" />
+  <testcase name="POST /alertas/bairro deve disparar alertas para bairro e retornar 201 Created" classname="com.marealerta.backend.alerta.controller.AlertaControllerTest" time="0.114" />
+</testsuite>

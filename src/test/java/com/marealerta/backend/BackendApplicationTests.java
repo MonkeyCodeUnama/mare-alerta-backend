@@ -1,5 +1,8 @@
 package com.marealerta.backend;
 
+import com.jayway.jsonpath.JsonPath;
+import com.marealerta.backend.checklist.model.ItemChecklist;
+import com.marealerta.backend.checklist.repository.ItemChecklistRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIf;
@@ -13,9 +16,12 @@ import org.springframework.test.web.servlet.MvcResult;
 
 import java.net.InetSocketAddress;
 import java.net.Socket;
+import java.util.List;
 import java.util.UUID;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -29,6 +35,9 @@ class BackendApplicationTests {
 
 	@Autowired
 	private MockMvc mockMvc;
+
+	@Autowired
+	private ItemChecklistRepository itemChecklistRepository;
 
 	static boolean isPostgresAvailable() {
 		try (Socket socket = new Socket()) {
@@ -192,6 +201,159 @@ class BackendApplicationTests {
 				.andExpect(jsonPath("$.owner").value("Maria"))
 				.andExpect(jsonPath("$.dias").isArray())
 				.andExpect(jsonPath("$.itensCriticos").isArray());
+	}
+
+	@Test
+	void alternaEDesfazStatusDoChecklistPersistido() throws Exception {
+		String cadastro = cadastrarConta();
+		String auth = "Bearer " + JsonPath.<String>read(cadastro, "$.token");
+		Number estabelecimento = JsonPath.read(cadastro, "$.estabelecimentoId");
+		List<ItemChecklist> itens = itemChecklistRepository
+				.findByEstabelecimentoIdOrderByOrdemAsc(estabelecimento.longValue());
+		assertThat(itens).hasSizeGreaterThanOrEqualTo(3);
+		itemChecklistRepository.deleteAllInBatch(itens.subList(3, itens.size()));
+
+		for (ItemChecklist item : itens.subList(0, 2)) {
+			mockMvc.perform(patch("/checklists/{id}/toggle", item.getId()).header("Authorization", auth))
+					.andExpect(status().isOk())
+					.andExpect(jsonPath("$.status").value("CONCLUIDO"));
+		}
+		Long ultimo = itens.get(2).getId();
+		mockMvc.perform(patch("/checklists/{id}/toggle", ultimo).header("Authorization", auth))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.status").value("CONCLUIDO"));
+		mockMvc.perform(get("/checklists/resumo").header("Authorization", auth))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.totalItens").value(3))
+				.andExpect(jsonPath("$.concluidos").value(3))
+				.andExpect(jsonPath("$.progressoFormatado").value("100%"))
+				.andExpect(jsonPath("$.prontoParaInundacao").value(true));
+
+		mockMvc.perform(patch("/checklists/{id}/toggle", ultimo).header("Authorization", auth))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.status").value("PENDENTE"));
+		mockMvc.perform(get("/checklists/resumo").header("Authorization", auth))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.concluidos").value(2))
+				.andExpect(jsonPath("$.pendentes").value(1))
+				.andExpect(jsonPath("$.progressoFormatado").value("67%"))
+				.andExpect(jsonPath("$.prontoParaInundacao").value(false));
+	}
+
+	@Test
+	void geraChecklistPadraoRepetidamenteSemDuplicarItens() throws Exception {
+		String cadastro = cadastrarConta();
+		String auth = "Bearer " + JsonPath.<String>read(cadastro, "$.token");
+		Number estabelecimento = JsonPath.read(cadastro, "$.estabelecimentoId");
+		List<ItemChecklist> itensIniciais = itemChecklistRepository
+				.findByEstabelecimentoIdOrderByOrdemAsc(estabelecimento.longValue());
+		assertThat(itensIniciais).isNotEmpty();
+
+		mockMvc.perform(post("/checklists/gerar-padrao").header("Authorization", auth))
+				.andExpect(status().isCreated());
+		mockMvc.perform(post("/checklists/gerar-padrao").header("Authorization", auth))
+				.andExpect(status().isCreated());
+
+		List<ItemChecklist> itensFinais = itemChecklistRepository
+				.findByEstabelecimentoIdOrderByOrdemAsc(estabelecimento.longValue());
+		assertThat(itensFinais).extracting(ItemChecklist::getTitulo).doesNotHaveDuplicates();
+		assertThat(itensFinais).extracting(ItemChecklist::getId)
+				.containsExactlyElementsOf(itensIniciais.stream().map(ItemChecklist::getId).toList());
+	}
+
+	@Test
+	void atualizaChecklistPadraoAoMudarTipoEPreservaItemPersonalizado() throws Exception {
+		String cadastro = cadastrarConta();
+		String auth = "Bearer " + JsonPath.<String>read(cadastro, "$.token");
+		Number estabelecimento = JsonPath.read(cadastro, "$.estabelecimentoId");
+		String tituloPersonalizado = "Mover embalagens retornáveis para o mezanino";
+		String item = mockMvc.perform(post("/checklists")
+				.header("Authorization", auth)
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("""
+						{"estabelecimentoId":%s,"titulo":"%s","status":"CONCLUIDO"}
+						""".formatted(estabelecimento, tituloPersonalizado)))
+				.andExpect(status().isCreated())
+				.andExpect(jsonPath("$.id").isNumber())
+				.andReturn().getResponse().getContentAsString();
+		Number itemId = JsonPath.read(item, "$.id");
+
+		mockMvc.perform(put("/estabelecimento/{id}", estabelecimento)
+				.header("Authorization", auth)
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("""
+						{"tipoNegocio":"PADARIA"}
+						"""))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.tipoNegocio").value("PADARIA"));
+
+		List<ItemChecklist> itensFinais = itemChecklistRepository
+				.findByEstabelecimentoIdOrderByOrdemAsc(estabelecimento.longValue());
+		assertThat(itensFinais).extracting(ItemChecklist::getTitulo)
+				.contains(tituloPersonalizado, "Elevar sacarias de farinha e insumos secos")
+				.doesNotContain("Elevar freezers e refrigeradores")
+				.doesNotHaveDuplicates();
+		mockMvc.perform(get("/checklists/{id}", itemId).header("Authorization", auth))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.titulo").value(tituloPersonalizado))
+				.andExpect(jsonPath("$.status").value("CONCLUIDO"));
+	}
+
+	@Test
+	void registraOcorrenciaERecuperaProtocoloPersistido() throws Exception {
+		String conta = cadastrarConta();
+		String auth = "Bearer " + JsonPath.<String>read(conta, "$.token");
+		Number estabelecimento = JsonPath.read(conta, "$.estabelecimentoId");
+		String registro = registrarOcorrencia(auth);
+		String protocolo = JsonPath.read(registro, "$.protocolo");
+		Number id = JsonPath.read(registro, "$.id");
+		Number vinculo = JsonPath.read(registro, "$.estabelecimentoId");
+		assertThat(vinculo.longValue()).isEqualTo(estabelecimento.longValue());
+		assertThat(protocolo).isNotBlank();
+
+		mockMvc.perform(get("/ocorrencias/protocolo/{protocolo}", protocolo).header("Authorization", auth))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.id").value(id))
+				.andExpect(jsonPath("$.protocolo").value(protocolo))
+				.andExpect(jsonPath("$.estabelecimentoId").value(estabelecimento));
+	}
+
+	@Test
+	void restringeConsultaDeOcorrenciaAoProprietarioAutenticado() throws Exception {
+		String authA = "Bearer " + JsonPath.<String>read(cadastrarConta(), "$.token");
+		String authB = "Bearer " + JsonPath.<String>read(cadastrarConta(), "$.token");
+		Number id = JsonPath.read(registrarOcorrencia(authB), "$.id");
+
+		mockMvc.perform(get("/ocorrencias/{id}", id).header("Authorization", authB))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.id").value(id));
+		mockMvc.perform(get("/ocorrencias/{id}", id).header("Authorization", authA))
+				.andExpect(status().isForbidden())
+				.andExpect(jsonPath("$.titulo").doesNotExist())
+				.andExpect(jsonPath("$.estabelecimentoId").doesNotExist());
+		mockMvc.perform(get("/ocorrencias/{id}", id))
+				.andExpect(status().isUnauthorized());
+	}
+
+	private String cadastrarConta() throws Exception {
+		return mockMvc.perform(post("/auth/registro")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content(registrationPayload(uniqueEmail(), "senha-segura")))
+				.andExpect(status().isCreated())
+				.andExpect(jsonPath("$.token").isNotEmpty())
+				.andReturn().getResponse().getContentAsString();
+	}
+
+	private String registrarOcorrencia(String auth) throws Exception {
+		return mockMvc.perform(post("/ocorrencias")
+				.header("Authorization", auth)
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("""
+						{"titulo":"Alagamento Doca","dataOcorrencia":"2026-10-12","horaInicio":"14:30:00"}
+						"""))
+				.andExpect(status().isCreated())
+				.andExpect(jsonPath("$.id").isNumber())
+				.andReturn().getResponse().getContentAsString();
 	}
 
 	private String uniqueEmail() {

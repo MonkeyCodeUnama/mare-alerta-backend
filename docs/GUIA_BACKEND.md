@@ -186,30 +186,30 @@ Para garantir **idempotência** (se o servidor cair durante o envio para 50 loja
   whatsapp:
     evolution:
       url: ${WHATSAPP_API_URL:http://localhost:8081}
-      api-key: ${WHATSAPP_API_KEY:marealerta_secret_key_2026}
+      api-key: ${WHATSAPP_API_KEY:<CHAVE_IA_LOCAL>}
       instancia: ${WHATSAPP_INSTANCIA:marealerta_belem}
   ```
 
 ### E. Procedimento Operacional: Conexão via QR Code e Teste de Disparo
 1. **Acessar o Gerenciador Web:** Abra no navegador `http://localhost:8081/manager`.
-2. **Autenticar:** Informe a API Key global configurada: `marealerta_secret_key_2026`.
+2. **Autenticar:** Informe a API Key global configurada: `<CHAVE_IA_LOCAL>`.
 3. **Escanear QR Code:** Na instância `marealerta_belem`, abra a visualização do QR Code. No WhatsApp do celular: *Configurações* (ou 3 pontinhos) ➡️ *Aparelhos Conectados* ➡️ *Conectar um aparelho* e escaneie o código.
 4. **Verificar Status de Conexão:**
    ```powershell
    Invoke-RestMethod -Uri "http://localhost:8081/instance/connectionState/marealerta_belem" `
-     -Headers @{ "apikey" = "marealerta_secret_key_2026" }
+     -Headers @{ "apikey" = "<CHAVE_IA_LOCAL>" }
    ```
    Deve retornar `state: "open"`.
 5. **Disparar Mensagem de Teste:**
    ```powershell
    $body = @{
-       number = "5591987654321"
+       number = "<TELEFONE_DE_TESTE>"
        text = "🚨 *MARÉ ALERTA — DEFESA CIVIL*`n`nRisco ALTO de alagamento no bairro Campina às 17:40."
    } | ConvertTo-Json
 
    Invoke-RestMethod -Uri "http://localhost:8081/message/sendText/marealerta_belem" `
      -Method Post `
-     -Headers @{ "apikey" = "marealerta_secret_key_2026" } `
+     -Headers @{ "apikey" = "<CHAVE_IA_LOCAL>" } `
      -ContentType "application/json" `
      -Body $body
    ```
@@ -267,6 +267,8 @@ Para proteção contra força bruta em credenciais, scraping e sobrecarga da inf
 | `/checklists/**` | Qualquer | Autenticado | Planejamento preventivo do estabelecimento |
 | `/itemcritico/**`, `/itens-criticos/**` | Qualquer | Autenticado | Gestão de bens vulneráveis à cota de maré |
 | `/ocorrencias/**` | Qualquer | Autenticado | Registro, consulta e fotos de sinistros |
+
+O registro via `POST /ocorrencias` exige `dataOcorrencia` e `horaInicio`. A ausência de qualquer um desses campos retorna HTTP 400 com o erro de validação antes da gravação.
 | `/estabelecimento/**`, `/estabelecimentos/**` | Qualquer | Autenticado | Perfil comercial, horários e endereço |
 
 ---

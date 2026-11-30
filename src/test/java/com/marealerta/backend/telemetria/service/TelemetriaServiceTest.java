@@ -12,8 +12,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.MockedStatic;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
@@ -172,7 +175,7 @@ class TelemetriaServiceTest {
     @Test
     @DisplayName("Deve retornar dados consolidados do dashboard com tendencia, preamar e campos formatados")
     void deveRetornarDashboardComSucesso() {
-        LocalDateTime agora = LocalDateTime.now();
+        LocalDateTime agora = LocalDateTime.now(ZoneId.of("America/Belem"));
         leituraBase.setDataHora(agora);
 
         LeituraTelemetria previsaoProxima = LeituraTelemetria.builder()
@@ -235,17 +238,18 @@ class TelemetriaServiceTest {
         verify(openMeteoClient).buscarDadosAtuaisEPrevisao();
     }
 
-    @Test
-    @DisplayName("Deve calcular tendencia como DESCENDO quando proxima previsao for menor")
-    void deveCalcularTendenciaDescendo() {
-        LocalDateTime agora = LocalDateTime.now();
+    @ParameterizedTest
+    @CsvSource({"2.10, SUBINDO", "1.90, DESCENDO", "2.00, ESTAVEL"})
+    void deveCalcularTendencia(BigDecimal nivelPrevisto, String tendencia) {
+        ZoneId belem = ZoneId.of("America/Belem");
+        LocalDateTime agora = LocalDateTime.of(2026, 10, 22, 18, 0);
         leituraBase.setDataHora(agora);
-        leituraBase.setNivelMare(BigDecimal.valueOf(2.80));
+        leituraBase.setNivelMare(new BigDecimal("2.00"));
 
-        LeituraTelemetria previsaoMenor = LeituraTelemetria.builder()
+        LeituraTelemetria previsao = LeituraTelemetria.builder()
                 .estacaoCodigo("BELEM-CENTRO")
                 .tipoRegistro(TipoRegistroTelemetria.PREVISAO)
-                .nivelMare(BigDecimal.valueOf(2.40))
+                .nivelMare(nivelPrevisto)
                 .dataHora(agora.plusHours(1))
                 .build();
 
@@ -255,11 +259,22 @@ class TelemetriaServiceTest {
 
         when(repository.findByTipoRegistroAndDataHoraBetweenOrderByDataHoraAsc(
                 eq(TipoRegistroTelemetria.PREVISAO), eq(agora), any()))
-                .thenReturn(List.of(previsaoMenor));
+                .thenReturn(List.of(previsao));
 
-        TelemetriaDashboardResponse dashboard = telemetriaService.obterDashboard();
+        TelemetriaDashboardResponse dashboard;
+        try (MockedStatic<LocalDateTime> horario = mockStatic(LocalDateTime.class, CALLS_REAL_METHODS)) {
+            horario.when(() -> LocalDateTime.now(belem)).thenReturn(agora);
+            dashboard = telemetriaService.obterDashboard();
+        }
 
-        assertThat(dashboard.getTendencia()).isEqualTo("DESCENDO");
+        assertThat(dashboard.getTendencia()).isEqualTo(tendencia);
+        assertThat(dashboard.getNivelAtual()).isEqualByComparingTo("2.00");
+        assertThat(dashboard.getUnidadeNivel()).isEqualTo("m");
+        assertThat(dashboard.getDataHora()).isEqualTo(agora);
+        assertThat(dashboard.getPreamarHorario()).isEqualTo(agora.plusHours(1));
+        assertThat(dashboard.getPreamarHorarioFormatado()).isEqualTo("19:00");
+        assertThat(dashboard.getPreamarNivelPrevisto()).isEqualByComparingTo(nivelPrevisto);
+        verifyNoInteractions(openMeteoClient);
     }
 
     @Test

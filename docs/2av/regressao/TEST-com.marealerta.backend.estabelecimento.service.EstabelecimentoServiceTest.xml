@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.estabelecimento.service.EstabelecimentoServiceTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:01:30.723Z" time="0.334">
+  <testcase name="deveLancarExcecaoAoBuscarPorEmailInexistente()" classname="com.marealerta.backend.estabelecimento.service.EstabelecimentoServiceTest" time="0.248" />
+  <testcase name="deveListarTodosOsEstabelecimentosAtivos()" classname="com.marealerta.backend.estabelecimento.service.EstabelecimentoServiceTest" time="0.041" />
+  <testcase name="deveBuscarEstabelecimentoPorIdComSucesso()" classname="com.marealerta.backend.estabelecimento.service.EstabelecimentoServiceTest" time="0.025" />
+  <testcase name="deveLancarExcecaoQuandoUsuarioNaoTemEstabelecimentoVinculado()" classname="com.marealerta.backend.estabelecimento.service.EstabelecimentoServiceTest" time="0.003" />
+  <testcase name="deveLancarExcecaoAoBuscarPorIdInexistente()" classname="com.marealerta.backend.estabelecimento.service.EstabelecimentoServiceTest" time="0.002" />
+  <testcase name="deveAtualizarEstabelecimentoComHorariosEItensCriticos()" classname="com.marealerta.backend.estabelecimento.service.EstabelecimentoServiceTest" time="0.008" />
+  <testcase name="deveBuscarPorEmailUsuarioComSucesso()" classname="com.marealerta.backend.estabelecimento.service.EstabelecimentoServiceTest" time="0.003" />
+</testsuite>

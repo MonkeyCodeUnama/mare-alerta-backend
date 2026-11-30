@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:01:31.621Z" time="0.567">
+  <testcase name="GET /ocorrencias/{id} deve retornar 200 OK com dados da ocorrência" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.114" />
+  <testcase name="GET /ocorrencias deve retornar 200 OK com lista de ocorrências" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.072" />
+  <testcase name="POST /ocorrencias/{id}/fotos deve retornar 201 Created ao anexar foto" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.07" />
+  <testcase name="GET /ocorrencias/{ocorrenciaId}/fotos/{fotoId} deve retornar 200 OK com bytes da foto" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.066" />
+  <testcase name="[1] campo = &quot;horaInicio&quot;, valor = &quot;14:30:00&quot;, mensagem = &quot;A data da ocorrência é obrigatória&quot;" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.03" />
+  <testcase name="[2] campo = &quot;dataOcorrencia&quot;, valor = &quot;2026-10-12&quot;, mensagem = &quot;A hora de início é obrigatória&quot;" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.059" />
+  <testcase name="GET /ocorrencias/protocolo/{protocolo} deve retornar 200 OK com dados da ocorrência" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.042" />
+  <testcase name="POST /ocorrencias deve retornar 201 Created com dados da ocorrência salva" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.075" />
+</testsuite>

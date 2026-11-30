@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.itens.controller.ItemCriticoControllerTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:02:04.403Z" time="0.673">
+  <testcase name="Deve deletar item critico" classname="com.marealerta.backend.itens.controller.ItemCriticoControllerTest" time="0.076" />
+  <testcase name="Deve registrar item critico via POST /itemcritico/registrar com 201 Created" classname="com.marealerta.backend.itens.controller.ItemCriticoControllerTest" time="0.166" />
+  <testcase name="Deve buscar item critico por ID" classname="com.marealerta.backend.itens.controller.ItemCriticoControllerTest" time="0.045" />
+  <testcase name="Deve registrar item critico via POST /itemcritico com 201 Created" classname="com.marealerta.backend.itens.controller.ItemCriticoControllerTest" time="0.265" />
+  <testcase name="Deve atualizar item critico" classname="com.marealerta.backend.itens.controller.ItemCriticoControllerTest" time="0.075" />
+  <testcase name="Deve listar itens criticos via GET /itemcritico/listar com alias estabelcimentoId" classname="com.marealerta.backend.itens.controller.ItemCriticoControllerTest" time="0.024" />
+  <testcase name="Deve listar itens criticos via GET /itemcritico" classname="com.marealerta.backend.itens.controller.ItemCriticoControllerTest" time="0.016" />
+</testsuite>

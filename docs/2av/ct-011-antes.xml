@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" tests="8" skipped="0" failures="2" errors="0" timestamp="2026-11-28T21:58:00.768Z" time="0.597">
+  <testcase name="GET /ocorrencias/{id} deve retornar 200 OK com dados da ocorrência" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.103" />
+  <testcase name="GET /ocorrencias deve retornar 200 OK com lista de ocorrências" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.12" />
+  <testcase name="POST /ocorrencias/{id}/fotos deve retornar 201 Created ao anexar foto" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.043" />
+  <testcase name="GET /ocorrencias/{ocorrenciaId}/fotos/{fotoId} deve retornar 200 OK com bytes da foto" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.021" />
+  <testcase name="[1] campo = &quot;horaInicio&quot;, valor = &quot;14:30:00&quot;, mensagem = &quot;A data da ocorrência é obrigatória&quot;" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.071">
+    <failure message="java.lang.AssertionError: Status expected:&lt;400&gt; but was:&lt;201&gt;" type="java.lang.AssertionError" />
+  </testcase>
+  <testcase name="[2] campo = &quot;dataOcorrencia&quot;, valor = &quot;2026-10-12&quot;, mensagem = &quot;A hora de início é obrigatória&quot;" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.071">
+    <failure message="java.lang.AssertionError: Status expected:&lt;400&gt; but was:&lt;201&gt;" type="java.lang.AssertionError" />
+  </testcase>
+  <testcase name="GET /ocorrencias/protocolo/{protocolo} deve retornar 200 OK com dados da ocorrência" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.079" />
+  <testcase name="POST /ocorrencias deve retornar 201 Created com dados da ocorrência salva" classname="com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest" time="0.052" />
+</testsuite>

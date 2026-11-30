@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.auth.service.JwtServiceTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:01:28.641Z" time="0.525">
+  <testcase name="Deve gerar e validar token de acesso com sucesso" classname="com.marealerta.backend.auth.service.JwtServiceTest" time="0.494" />
+  <testcase name="Deve rejeitar token adulterado ou inválido" classname="com.marealerta.backend.auth.service.JwtServiceTest" time="0.001" />
+  <testcase name="Deve gerar e validar refresh token com sucesso" classname="com.marealerta.backend.auth.service.JwtServiceTest" time="0.028" />
+</testsuite>

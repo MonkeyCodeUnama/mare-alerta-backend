@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.estabelecimento.controller.EstabelecimentoControllerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:02:04.040Z" time="0.151">
+  <testcase name="deveListarTodosOsEstabelecimentos()" classname="com.marealerta.backend.estabelecimento.controller.EstabelecimentoControllerTest" time="0.052" />
+  <testcase name="deveBuscarMeuEstabelecimentoComPrincipal()" classname="com.marealerta.backend.estabelecimento.controller.EstabelecimentoControllerTest" time="0.028" />
+  <testcase name="deveAtualizarEstabelecimento()" classname="com.marealerta.backend.estabelecimento.controller.EstabelecimentoControllerTest" time="0.032" />
+  <testcase name="deveBuscarEstabelecimentoPorId()" classname="com.marealerta.backend.estabelecimento.controller.EstabelecimentoControllerTest" time="0.019" />
+  <testcase name="deveRetornarUnauthorizedQuandoPrincipalNuloEmMe()" classname="com.marealerta.backend.estabelecimento.controller.EstabelecimentoControllerTest" time="0.017" />
+</testsuite>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.BackendApplicationTests" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:00:31.227Z" time="50.255">
+  <testcase name="registraOcorrenciaERecuperaProtocoloPersistido()" classname="com.marealerta.backend.BackendApplicationTests" time="7.425" />
+  <testcase name="alternaEDesfazStatusDoChecklistPersistido()" classname="com.marealerta.backend.BackendApplicationTests" time="0.464" />
+  <testcase name="rejeitaCadastroComSenhaCurta()" classname="com.marealerta.backend.BackendApplicationTests" time="0.105" />
+  <testcase name="aceitaTokenEmRotaProtegida()" classname="com.marealerta.backend.BackendApplicationTests" time="0.177" />
+  <testcase name="rejeitaEmailJaCadastrado()" classname="com.marealerta.backend.BackendApplicationTests" time="0.149" />
+  <testcase name="carrega o contexto com migrations Flyway" classname="com.marealerta.backend.BackendApplicationTests" time="0.004" />
+  <testcase name="restringeConsultaDeOcorrenciaAoProprietarioAutenticado()" classname="com.marealerta.backend.BackendApplicationTests" time="0.316" />
+  <testcase name="rejeitaCredenciaisInvalidas()" classname="com.marealerta.backend.BackendApplicationTests" time="0.313" />
+  <testcase name="permiteRotasSemToken()" classname="com.marealerta.backend.BackendApplicationTests" time="0.046" />
+  <testcase name="registraUsuarioERetornaToken()" classname="com.marealerta.backend.BackendApplicationTests" time="0.154" />
+  <testcase name="executa onboarding em 2 etapas com campos e aliases do frontend (/cadastro -&gt; /estabelecimento)" classname="com.marealerta.backend.BackendApplicationTests" time="0.284" />
+  <testcase name="autenticaComCredenciaisValidas()" classname="com.marealerta.backend.BackendApplicationTests" time="0.47" />
+</testsuite>

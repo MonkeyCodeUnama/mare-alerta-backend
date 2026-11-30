@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.itens.service.ItemCriticoServiceTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:01:31.527Z" time="0.081">
+  <testcase name="Deve retornar lista vazia quando estabelecimento nao possuir itens cadastrados" classname="com.marealerta.backend.itens.service.ItemCriticoServiceTest" time="0.002" />
+  <testcase name="Deve lancar excecao ao buscar item critico inexistente" classname="com.marealerta.backend.itens.service.ItemCriticoServiceTest" time="0.003" />
+  <testcase name="Deve lancar excecao ao criar item critico sem estabelecimentoId" classname="com.marealerta.backend.itens.service.ItemCriticoServiceTest" time="0.003" />
+  <testcase name="Deve deletar item critico com sucesso" classname="com.marealerta.backend.itens.service.ItemCriticoServiceTest" time="0.004" />
+  <testcase name="Deve lancar excecao ao criar item critico com estabelecimento inexistente" classname="com.marealerta.backend.itens.service.ItemCriticoServiceTest" time="0.007" />
+  <testcase name="Deve criar item critico com sucesso" classname="com.marealerta.backend.itens.service.ItemCriticoServiceTest" time="0.011" />
+  <testcase name="Deve buscar item critico por ID" classname="com.marealerta.backend.itens.service.ItemCriticoServiceTest" time="0.013" />
+  <testcase name="Deve lancar excecao ao deletar item inexistente" classname="com.marealerta.backend.itens.service.ItemCriticoServiceTest" time="0.003" />
+  <testcase name="Deve atualizar item critico com sucesso" classname="com.marealerta.backend.itens.service.ItemCriticoServiceTest" time="0.002" />
+  <testcase name="Deve listar itens criticos de um estabelecimento" classname="com.marealerta.backend.itens.service.ItemCriticoServiceTest" time="0.014" />
+  <testcase name="Deve retornar lista vazia quando estabelecimentoId for nulo" classname="com.marealerta.backend.itens.service.ItemCriticoServiceTest" time="0.013" />
+</testsuite>

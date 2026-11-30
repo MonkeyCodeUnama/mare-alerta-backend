@@ -1,5 +1,8 @@
 package com.marealerta.backend.risco.service;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
 import com.marealerta.backend.alerta.model.NivelRisco;
 import com.marealerta.backend.risco.dto.BairroCatalogoDTO;
 import com.marealerta.backend.risco.dto.PrevisaoMlRequest;
@@ -169,6 +172,29 @@ class RiscoServiceTest {
 
         assertThat(response.getNivelRisco()).isEqualTo(NivelRisco.ALTO);
         assertThat(response.getAlertaEmitido()).isTrue();
+    }
+
+    @ParameterizedTest
+    @CsvSource({"0.39, BAIXO", "0.40, MEDIO", "0.84, MEDIO", "0.85, ALTO"})
+    void deveAplicarLimiaresDeProbabilidadeNoBairroAlto(double probabilidade, NivelRisco nivel) {
+        Instant emissao = Instant.parse("2026-10-22T21:00:00Z");
+        PrevisaoMlResponse previsao = PrevisaoMlResponse.builder()
+                .modelVersion("v1.0.0")
+                .issuedAt(emissao)
+                .targetTime(emissao.plus(1, ChronoUnit.HOURS))
+                .horizonHours(1)
+                .rainProbability(probabilidade)
+                .qualityStatus(StatusQualidadeMl.OK)
+                .build();
+
+        when(telemetriaService.obterDashboard()).thenReturn(telemetriaPadrao);
+        when(openMeteoClient.buscarFeaturesGfsAtuais(anyDouble(), anyDouble())).thenReturn(gfsSnapshotPadrao);
+        when(mlApiClient.solicitarPrevisao(any(PrevisaoMlRequest.class))).thenReturn(previsao);
+
+        RiscoResponse resposta = riscoService.processarEObterRiscoParaLocalidade("MARCO");
+
+        assertThat(resposta.getProbabilidadeChuva()).isEqualTo(probabilidade);
+        assertThat(resposta.getNivelRisco()).isEqualTo(nivel);
     }
 
     @Test

@@ -29,7 +29,9 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -117,7 +119,7 @@ class AuthServiceTest {
     @DisplayName("Deve lançar exceção ao tentar registrar e-mail já cadastrado")
     void deveLancarExcecaoAoRegistrarEmailDuplicado() {
         RegisterRequest request = RegisterRequest.builder()
-                .email("test@marealerta.com")
+                .email("TEST@marealerta.com")
                 .senha("senha12345")
                 .build();
 
@@ -125,6 +127,8 @@ class AuthServiceTest {
 
         assertThatThrownBy(() -> authService.register(request))
                 .isInstanceOf(EmailAlreadyRegisteredException.class);
+        verify(usuarioRepository, never()).saveAndFlush(any(Usuario.class));
+        verifyNoInteractions(estabelecimentoRepository, checklistService, jwtService);
     }
 
     @Test
@@ -156,6 +160,7 @@ class AuthServiceTest {
 
         assertThatThrownBy(() -> authService.login(request))
                 .isInstanceOf(InvalidCredentialsException.class);
+        verifyNoInteractions(jwtService);
     }
 
     @Test

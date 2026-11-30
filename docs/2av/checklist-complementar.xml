@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.BackendApplicationTests" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:37:13.074Z" time="28.732">
+  <testcase name="registraOcorrenciaERecuperaProtocoloPersistido()" classname="com.marealerta.backend.BackendApplicationTests" time="2.788" />
+  <testcase name="atualizaChecklistPadraoAoMudarTipoEPreservaItemPersonalizado()" classname="com.marealerta.backend.BackendApplicationTests" time="0.306" />
+  <testcase name="alternaEDesfazStatusDoChecklistPersistido()" classname="com.marealerta.backend.BackendApplicationTests" time="0.725" />
+  <testcase name="rejeitaCadastroComSenhaCurta()" classname="com.marealerta.backend.BackendApplicationTests" time="0.033" />
+  <testcase name="aceitaTokenEmRotaProtegida()" classname="com.marealerta.backend.BackendApplicationTests" time="0.224" />
+  <testcase name="geraChecklistPadraoRepetidamenteSemDuplicarItens()" classname="com.marealerta.backend.BackendApplicationTests" time="0.182" />
+  <testcase name="rejeitaEmailJaCadastrado()" classname="com.marealerta.backend.BackendApplicationTests" time="0.632" />
+  <testcase name="carrega o contexto com migrations Flyway" classname="com.marealerta.backend.BackendApplicationTests" time="0.004" />
+  <testcase name="restringeConsultaDeOcorrenciaAoProprietarioAutenticado()" classname="com.marealerta.backend.BackendApplicationTests" time="0.303" />
+  <testcase name="rejeitaCredenciaisInvalidas()" classname="com.marealerta.backend.BackendApplicationTests" time="0.225" />
+  <testcase name="permiteRotasSemToken()" classname="com.marealerta.backend.BackendApplicationTests" time="0.048" />
+  <testcase name="registraUsuarioERetornaToken()" classname="com.marealerta.backend.BackendApplicationTests" time="0.319" />
+  <testcase name="executa onboarding em 2 etapas com campos e aliases do frontend (/cadastro -&gt; /estabelecimento)" classname="com.marealerta.backend.BackendApplicationTests" time="0.697" />
+  <testcase name="autenticaComCredenciaisValidas()" classname="com.marealerta.backend.BackendApplicationTests" time="0.638" />
+</testsuite>

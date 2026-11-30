@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.marealerta.backend.risco.service.RiscoServiceTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-11-28T22:01:34.331Z" time="0.684">
+  <testcase name="Deve calcular risco BAIXO quando maré e chuva estiverem em níveis seguros" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.482" />
+  <testcase name="Deve calibrar probabilidade de chuva com ensemble de previsão da Open-Meteo" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.009" />
+  <testcase name="Deve acionar fallback com status DEGRADADO quando servico de ML falhar ou retornar erro" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.006" />
+  <testcase name="Deve enviar request de predicao com dados reais extraidos da Open-Meteo GFS" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.013" />
+  <testcase name="Deve diferenciar risco de inundação por bairro conforme cota topográfica" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.019" />
+  <testcase name="Deve calcular risco MEDIO quando probabilidade de chuva for intermediária (&gt;= 40%)" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.018" />
+  <testcase name="Deve preencher veredito seguro e sem chuva quando cenario estiver tranquilo" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.011" />
+  <testcase name="Deve calcular NivelRisco.CRITICO, pico real de 12h e veredito direto ao comerciante" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.015" />
+  <testcase name="Deve calcular risco ALTO quando probabilidade de chuva &gt;= 85% mesmo com maré baixa" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.01" />
+  <testcase name="Deve listar todos os 30 bairros no catalogo topografico" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.006" />
+  <testcase name="[1] probabilidade = &quot;0.39&quot;, nivel = &quot;BAIXO&quot;" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.052" />
+  <testcase name="[2] probabilidade = &quot;0.40&quot;, nivel = &quot;MEDIO&quot;" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.006" />
+  <testcase name="[3] probabilidade = &quot;0.84&quot;, nivel = &quot;MEDIO&quot;" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.004" />
+  <testcase name="[4] probabilidade = &quot;0.85&quot;, nivel = &quot;ALTO&quot;" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.006" />
+  <testcase name="Deve calcular risco ALTO quando maré &gt;= 3.0m e probabilidade de chuva &gt;= 50%" classname="com.marealerta.backend.risco.service.RiscoServiceTest" time="0.003" />
+</testsuite>

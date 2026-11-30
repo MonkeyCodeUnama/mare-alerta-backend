@@ -179,17 +179,31 @@ class ChecklistServiceTest {
     @Test
     @DisplayName("Deve obter resumo estatístico de progresso do checklist")
     void deveObterResumoComProgressoCalculado() {
-        when(itemChecklistRepository.countByEstabelecimentoId(1L)).thenReturn(5L);
-        when(itemChecklistRepository.countByEstabelecimentoIdAndStatus(1L, StatusChecklist.CONCLUIDO)).thenReturn(3L);
+        when(itemChecklistRepository.countByEstabelecimentoId(1L)).thenReturn(3L);
+        when(itemChecklistRepository.countByEstabelecimentoIdAndStatus(1L, StatusChecklist.CONCLUIDO)).thenReturn(2L);
 
         ChecklistResumoDTO resumo = checklistService.obterResumo(1L);
 
         assertThat(resumo).isNotNull();
-        assertThat(resumo.getTotalItens()).isEqualTo(5L);
-        assertThat(resumo.getConcluidos()).isEqualTo(3L);
-        assertThat(resumo.getPendentes()).isEqualTo(2L);
-        assertThat(resumo.getPercentualConcluido()).isEqualTo(60);
-        assertThat(resumo.getProgressoFormatado()).isEqualTo("60%");
+        assertThat(resumo.getTotalItens()).isEqualTo(3L);
+        assertThat(resumo.getConcluidos()).isEqualTo(2L);
+        assertThat(resumo.getPendentes()).isEqualTo(1L);
+        assertThat(resumo.getPercentualConcluido()).isEqualTo(67);
+        assertThat(resumo.getProgressoFormatado()).isEqualTo("67%");
+        assertThat(resumo.isProntoParaInundacao()).isFalse();
+    }
+
+    @Test
+    void deveRetornarResumoZeradoParaEstabelecimentoSemItens() {
+        when(itemChecklistRepository.countByEstabelecimentoId(1L)).thenReturn(0L);
+
+        ChecklistResumoDTO resumo = checklistService.obterResumo(1L);
+
+        assertThat(resumo.getTotalItens()).isZero();
+        assertThat(resumo.getConcluidos()).isZero();
+        assertThat(resumo.getPendentes()).isZero();
+        assertThat(resumo.getPercentualConcluido()).isZero();
+        assertThat(resumo.getProgressoFormatado()).isEqualTo("0%");
         assertThat(resumo.isProntoParaInundacao()).isFalse();
     }
 

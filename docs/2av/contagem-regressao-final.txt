@@ -1,0 +1,37 @@
+Execução: 2026-11-28T19:36:53.0736230-03:00
+Base do backend com alterações locais: d28a25b9e2a945f2177362295600ddec37fc6d5e
+Fonte: XML do Gradle em build/test-results/test
+Total: 175 executados, 175 aprovados, 0 falhas, 0 erros, 0 ignorados
+
+Métodos complementares aprovados em BackendApplicationTests.java
+geraChecklistPadraoRepetidamenteSemDuplicarItens
+atualizaChecklistPadraoAoMudarTipoEPreservaItemPersonalizado
+
+
+Suite                                                                           Testes Falhas Erros Ignorados
+-----                                                                           ------ ------ ----- ---------
+com.marealerta.backend.alerta.client.EvolutionApiClientTest                          3      0     0         0
+com.marealerta.backend.alerta.controller.AlertaControllerTest                        7      0     0         0
+com.marealerta.backend.alerta.service.AlertaServiceTest                              8      0     0         0
+com.marealerta.backend.auth.controller.AuthControllerTest                            7      0     0         0
+com.marealerta.backend.auth.service.AuthServiceTest                                  6      0     0         0
+com.marealerta.backend.auth.service.JwtServiceTest                                   3      0     0         0
+com.marealerta.backend.auth.service.UserDetailsServiceImplTest                       2      0     0         0
+com.marealerta.backend.BackendApplicationTests                                      14      0     0         0
+com.marealerta.backend.checklist.controller.ChecklistControllerTest                 10      0     0         0
+com.marealerta.backend.checklist.service.ChecklistServiceTest                       14      0     0         0
+com.marealerta.backend.estabelecimento.controller.EstabelecimentoControllerTest      5      0     0         0
+com.marealerta.backend.estabelecimento.service.EstabelecimentoServiceTest            7      0     0         0
+com.marealerta.backend.itens.controller.ItemCriticoControllerTest                    7      0     0         0
+com.marealerta.backend.itens.service.ItemCriticoServiceTest                         11      0     0         0
+com.marealerta.backend.ocorrencias.controller.OcorrenciaControllerTest               8      0     0         0
+com.marealerta.backend.ocorrencias.service.OcorrenciaServiceTest                    12      0     0         0
+com.marealerta.backend.risco.controller.PainelControllerTest                         2      0     0         0
+com.marealerta.backend.risco.controller.RiscoControllerTest                          5      0     0         0
+com.marealerta.backend.risco.service.MlApiClienteTest                                2      0     0         0
+com.marealerta.backend.risco.service.RiscoServiceTest                               15      0     0         0
+com.marealerta.backend.shared.security.RateLimitFilterTest                           4      0     0         0
+com.marealerta.backend.telemetria.controller.TelemetriaControllerTest                5      0     0         0
+com.marealerta.backend.telemetria.service.OpenMeteoClientTest                        6      0     0         0
+com.marealerta.backend.telemetria.service.TelemetriaServiceTest                     10      0     0         0
+com.marealerta.backend.whatsapp.service.WhatsappServiceTest                          2      0     0         0
